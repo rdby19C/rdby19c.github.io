@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 网络运维</title>
+    <style>
+        /* 基础重置与全局样式 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 简历主容器 */
+        .resume-container {
+            max-width: 820px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 45px 55px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            border-radius: 6px;
+        }
+
+        /* 头部信息 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #2b4c7e;
+            margin-bottom: 25px;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .name-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 6px;
+        }
+
+        .name-title .placeholder {
+            color: #999;
+            font-weight: 400;
+            font-size: 24px;
+            margin-left: 6px;
+        }
+
+        .job-intention {
+            font-size: 15px;
+            color: #2b4c7e;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .contact-info {
+            font-size: 13px;
+            color: #666;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+        }
+
+        .contact-info span {
+            white-space: nowrap;
+        }
+
+        /* 右上角头像占位 */
+        .avatar {
+            width: 105px;
+            height: 130px;
+            background: linear-gradient(180deg, #d8e6f3 0%, #c2d6e8 60%, #8ab3cf 100%);
+            border-radius: 6px;
+            margin-left: 20px;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 用CSS简单模拟图片中的风景占位图 */
+        .avatar::before {
+            content: '';
+            width: 44px;
+            height: 44px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 22px;
+            box-shadow: 0 0 15px rgba(255,255,255,0.8);
+        }
+        .avatar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 45px;
+            background: linear-gradient(to bottom right, transparent 40%, #7ca8c7 40%);
+        }
+
+        /* 模块通用样式 */
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2b4c7e;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        /* 标题左侧竖线 */
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 16px;
+            background-color: #2b4c7e;
+            border-radius: 2px;
+        }
+
+        /* 列表项样式 */
+        .item {
+            margin-bottom: 16px;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .item-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .item-subtitle {
+            font-size: 14px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .item-date {
+            font-size: 13px;
+            color: #888;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .item-desc {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 6px;
+        }
+
+        /* 技能与经历列表 */
+        .list {
+            list-style: none;
+            padding-left: 4px;
+        }
+
+        .list li {
+            font-size: 14px;
+            color: #333;
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 6px;
+        }
+
+        .list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* 证书与荣誉子标题 */
+        .sub-heading {
+            font-size: 14px;
+            font-weight: 700;
+            color: #222;
+            margin: 10px 0 6px 0;
+        }
+
+        /* 响应式：手机端适配 */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .resume-container {
+                padding: 25px 20px;
+                border-radius: 4px;
+            }
+
+            .header {
+                flex-direction: column-reverse;
+                align-items: center;
+                text-align: center;
+                padding-bottom: 16px;
+                margin-bottom: 20px;
+            }
+
+            .avatar {
+                margin: 0 0 15px 0;
+                width: 85px;
+                height: 105px;
+            }
+
+            .name-title {
+                font-size: 24px;
+            }
+
+            .name-title .placeholder {
+                font-size: 20px;
+            }
+
+            .job-intention {
+                margin-bottom: 10px;
+            }
+
+            .contact-info {
+                justify-content: center;
+                gap: 4px 12px;
+            }
+
+            .item-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .item-date {
+                margin-left: 0;
+                margin-top: 2px;
+                margin-bottom: 4px;
+            }
+
+            .section-title {
+                font-size: 15px;
+            }
+        }
+
+        /* 打印样式优化（如果有导出PDF需求） */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .resume-container {
+                box-shadow: none;
+                padding: 20px;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <!-- 头部信息 -->
+        <header class="header">
+            <div class="header-info">
+                <h1 class="name-title">姓名 <span class="placeholder">(XXX)</span></h1>
+                <div class="job-intention">求职意向：网络运维</div>
+                <div class="contact-info">
+                    <span>东营职业学院 · 物联网应用技术</span>
+                    <span>专科 · 2027年7月毕业</span>
+                    <span>电话：13300001111</span>
+                    <span>邮箱：20261224@olk.com</span>
+                </div>
+            </div>
+            <!-- 头像占位图 -->
+            <div class="avatar" title="头像"></div>
+        </header>
+
+        <!-- 教育背景 -->
+        <section class="section">
+            <h2 class="section-title">教育背景</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">东营职业学院 · 物联网应用技术</span>
+                    <span class="item-date">专科 · 2027年7月毕业</span>
+                </div>
+                <div class="item-desc">主修课程：智能终端设计与开发，PCB设计与制板，PLC控制与组态</div>
+            </div>
+        </section>
+
+        <!-- 专业技能 -->
+        <section class="section">
+            <h2 class="section-title">专业技能</h2>
+            <ul class="list">
+                <li>单片机基础开发</li>
+                <li>PLC程序编写</li>
+                <li>物联网设备组网</li>
+                <li>简单 Python，C++ 脚本编写</li>
+                <li>物联网云平台设备上云调试</li>
+            </ul>
+        </section>
+
+        <!-- 项目经历 -->
+        <section class="section">
+            <h2 class="section-title">项目经历</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">智慧大棚环境监测系统</span>
+                    <span class="item-date">待补充 (时间)</span>
+                </div>
+                <ul class="list">
+                    <li>使用 STM32、DHT11 温湿度传感器、ESP8266 模块采集温湿度数据，上传至阿里云物联网平台；</li>
+                    <li>实现数据实时查看、超限报警功能；</li>
+                    <li>完成整套功能调试并正常运行。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 实习经历 -->
+        <section class="section">
+            <h2 class="section-title">实习经历</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">浪潮集团 · OQC出库质量检测</span>
+                    <span class="item-date">20XX.06 - 20XX.09</span>
+                </div>
+                <ul class="list">
+                    <li>对出库设备进行抽检；</li>
+                    <li>整理设备测试记录；</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 证书荣誉 -->
+        <section class="section">
+            <h2 class="section-title">证书荣誉</h2>
+
+            <div class="sub-heading">荣誉</div>
+            <ul class="list">
+                <li>山东省高职高专院校“AI+数字素养”大赛一等奖 (2025年)</li>
+            </ul>
+        </section>
+    </div>
+
+</body>
+</html>
